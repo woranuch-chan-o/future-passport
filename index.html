@@ -754,10 +754,10 @@ function missions(){return (S&&S.missions||[]).filter(function(m){return activeI
 function mission(id){return missions().filter(function(m){return m.id===Number(id);})[0];}
 function done(id){return S&&S.scans&&S.scans[String(id)];}
 function count(){return S?S.count:0;}
-function certMin(){return Math.max((S&&S.settings&&S.settings.certMin)||0,reqList().length);}
-function reqList(){return (S&&S.settings&&S.settings.requiredStations)||[1,2,3,4,5,6,7,8,9];}
+function certMin(){return Math.min(Math.max((S&&S.settings&&S.settings.certMin)||0,reqList().length),totalSt());}
+function reqList(){return (S&&S.settings&&S.settings.requiredStations)||[1,2,3,4,5,6,7,8];}
 function dayNo(){return (S&&S.settings&&S.settings.day)||1;}
-function activeIds(){return (S&&S.settings&&S.settings.activeStations)||[1,2,3,4,5,6,7,8,9];}
+function activeIds(){return (S&&S.settings&&S.settings.activeStations)||[1,2,3,4,5,6,7,8];}
 function totalSt(){return activeIds().length;}
 function optList(){return activeIds().filter(function(i){return !isReq(i);});}
 function isReq(id){return reqList().indexOf(Number(id))>=0;}
@@ -1417,7 +1417,7 @@ VIEWS.idcard=function(){return VIEWS.passport({tab:"profile"});};
 
 /* ===== Mission 6 ข้อ (ก่อนรับวุฒิบัตร) ===== */
 var M_GRADES=["ม.4","ม.5","ม.6","ปวช.1","ปวช.2","ปวช.3","อื่น ๆ"];
-var M1_OPTS=["ฐาน 1 NextGen CEO Hub", "ฐาน 2 Smart Supply Chain Terminal", "ฐาน 3 WealthTech & Future Investor Club", "ฐาน 4 Smart Accounting Lab", "ฐาน 5 Digital Creator & MarTech Arena", "ฐาน 6 Tech Innovator Core", "ฐาน 7 CAREER & BUSINESS GATEWAY", "ฐาน 8 ONE SCHOOL ONE BUSINESS INNOVATION", "ฐาน 9 FUTURE CITY CENTRAL"];
+var M1_OPTS=["ฐาน 1 NextGen CEO Hub","ฐาน 2 Smart Supply Chain Terminal","ฐาน 3 WealthTech & Future Investor Club","ฐาน 4 Smart Accounting Lab","ฐาน 5 Digital Creator & MarTech Arena","ฐาน 6 Tech Innovator Core","ฐาน 7 CAREER & BUSINESS GATEWAY","ฐาน 8 ONE SCHOOL ONE BUSINESS INNOVATION"];
 var M3_OPTS=["การสื่อสารและการนำเสนอ","ทักษะดิจิทัลและเทคโนโลยี","ตัวเลข การเงิน และการวิเคราะห์ข้อมูล","ความคิดสร้างสรรค์และการคิดไอเดียธุรกิจ","ภาษาอังกฤษ","การทำงานเป็นทีมและภาวะผู้นำ","อื่น ๆ (ระบุ)"];
 var M4_GROUPS=[["Management",["ผู้ประกอบการ/เจ้าของธุรกิจ","ผู้จัดการ/นักบริหาร","นักทรัพยากรบุคคล (HR)"]],["Logistics",["นักวางแผนโลจิสติกส์และซัพพลายเชน","เจ้าหน้าที่นำเข้า–ส่งออก","ผู้จัดการคลังสินค้า"]],["Finance & Economics",["นักวิเคราะห์การเงินและการลงทุน","เจ้าหน้าที่ธนาคาร","นักเศรษฐศาสตร์"]],["Accounting",["นักบัญชี","ผู้สอบบัญชี","ที่ปรึกษาภาษี"]],["Marketing",["นักการตลาดดิจิทัล","Content Creator","นักวิเคราะห์ข้อมูลการตลาด"]],["Information Systems",["นักวิเคราะห์ระบบ","นักพัฒนาซอฟต์แวร์/แอป","นักวิเคราะห์ข้อมูล"]],["อื่น ๆ",["อื่น ๆ (ระบุ)","ยังไม่แน่ใจ"]]];
 var M5_OPTS=["การจัดการ (Management)","การจัดการโลจิสติกส์และโซ่อุปทาน (Logistics and Supply Chain Management)","การเงินและเศรษฐศาสตร์ (Finance & Economics)","การบัญชี (Accounting)","การตลาด (Marketing)","ระบบสารสนเทศและนวัตกรรมดิจิทัล (Information Systems and Digital Innovation)","เทคโนโลยีธุรกิจดิจิทัล (Digital Business Technology)","ยังไม่แน่ใจ"];
@@ -1574,7 +1574,7 @@ VIEWS.register2=function(){
     };
   }};
 };
-var M2_STATIONS=["ฐาน 1 Management: NextGen CEO Hub","ฐาน 2 Logistics: Smart Supply Chain Terminal","ฐาน 3 Finance & Economics: WealthTech & Future Investor Club","ฐาน 4 Accounting: Smart Accounting Lab","ฐาน 5 Marketing: Digital Creator & MarTech Arena","ฐาน 6 Information Systems: Tech Innovator Core","ฐาน 7 บูธบริษัท (Career & Business Gateway)","ฐาน 8 BA&IT Story & Impact Gallery / Admission Station"];
+var M2_STATIONS=["ฐาน 1 NextGen CEO Hub","ฐาน 2 Smart Supply Chain Terminal","ฐาน 3 WealthTech & Future Investor Club","ฐาน 4 Smart Accounting Lab","ฐาน 5 Digital Creator & MarTech Arena","ฐาน 6 Tech Innovator Core","ฐาน 7 CAREER & BUSINESS GATEWAY","ฐาน 8 ONE SCHOOL ONE BUSINESS INNOVATION"];
 var M2_SKILLS=["การวิเคราะห์ข้อมูลและการใช้ AI ในงาน","เครื่องมือดิจิทัลเฉพาะสาขา (เช่น ERP, โปรแกรมบัญชี, เครื่องมือการตลาดออนไลน์)","ภาษาอังกฤษเพื่อการทำงาน","การนำเสนอและการสื่อสารเชิงธุรกิจ","การคิดแก้ปัญหาและการตัดสินใจ","การทำงานเป็นทีมและภาวะผู้นำ","ใบรับรองวิชาชีพหรือ Certificate ที่ตลาดต้องการ","อื่น ๆ (ระบุ)"];
 var M2_FORMATS=["ฝึกงาน","สหกิจศึกษา","ทำงานหลังจบ","ทำงานพาร์ทไทม์"];
 var M2_PATHS=["ลงวิชาเลือกข้ามสาขา","อบรมระยะสั้นหรือสอบ Certificate","เข้าร่วมโครงการวิจัยหรือโครงงานกับอาจารย์","เรียนต่อระดับที่สูงขึ้น","เริ่มธุรกิจของตัวเอง","ยังไม่แน่ใจ"];
