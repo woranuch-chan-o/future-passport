@@ -830,7 +830,7 @@ var STAR_PATH="M12 1.8l3.05 6.2 6.85 1-4.95 4.82 1.17 6.82L12 17.42 5.88 20.64l1
 function segs(light){var h='<div class="segs stars'+(light?' light':'')+'" role="img" aria-label="ผ่านแล้ว '+count()+' จาก '+totalSt()+' ฐาน">';activeIds().forEach(function(i){h+='<svg viewBox="0 0 24 24" class="pstar'+(done(i)?' on':'')+(isReq(i)?'':' opt')+'"><title>ฐาน '+i+(isReq(i)?'':' (ไม่บังคับ)')+'</title><path d="'+STAR_PATH+'"/></svg>';});return h+'</div>';}
 function certLocked(){return !!(S&&S.mission&&!S.cert);}
 function missionReady(){return reqComplete()&&!S.mission;}
-function progNote(){var n=count();if(certLocked())return "ส่ง Mission แล้ว · รับเกียรติบัตรที่จุด Check Out";if(missionReady())return "ผ่านครบ "+certMin()+" ฐานแล้ว · ภารกิจสุดท้าย: ตอบ Mission 6 ข้อ เพื่อรับวุฒิบัตร";if(S&&S.cert)return n>=totalSt()?"ครบทั้ง "+totalSt()+" ฐาน ได้รับ Special Badge":"รับวุฒิบัตรแล้ว · สแกนครบ "+totalSt()+" ฐานรับ Special Badge";return "อีก "+leftTotal()+" ฐาน ("+leftText()+") + Mission 6 ข้อ รับวุฒิบัตร";}
+function progNote(){var n=count();if(certLocked())return "ส่ง Mission แล้ว · รับเกียรติบัตรที่จุด Check Out";if(missionReady())return "ผ่านครบ "+certMin()+" ฐานแล้ว · ภารกิจสุดท้าย: ตอบ Mission 6 ข้อ เพื่อรับเกียรติบัตร";if(S&&S.cert)return n>=totalSt()?"ครบทั้ง "+totalSt()+" ฐาน ได้รับ Special Badge":"รับเกียรติบัตรแล้ว · สแกนครบ "+totalSt()+" ฐานรับ Special Badge";return "อีก "+leftTotal()+" ฐาน ("+leftText()+") + Mission 6 ข้อ รับเกียรติบัตร";}
 var toastTimer;
 function toast(msg,icon){var o=$phone.querySelector(".toast");if(o)o.remove();var t=document.createElement("div");t.className="toast";t.setAttribute("role","status");t.innerHTML='<i data-lucide="'+(icon||"check-circle-2")+'"></i><span>'+esc(msg)+'</span>';$phone.appendChild(t);if(window.lucide)lucide.createIcons();clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.remove();},3200);}
 function closeSheet(){var s=$phone.querySelector(".scrim");if(s)s.remove();}
@@ -894,12 +894,12 @@ VIEWS.register=function(){
   var st=[["booked","calendar-check","จองไว้แล้ว","ลงชื่อล่วงหน้ากับโรงเรียน"],["walkin","footprints","Walk-in","มาร่วมงานหน้างาน"],["competitor","trophy","ผู้เข้าแข่งขัน","มาแข่งขันในงาน"]];
   return {title:"ลงทะเบียน Future Passport",noBack:true,html:
   '<img class="banner" src="expo-logo.jpg" alt="BA&amp;IT EXPO 2027 Smart BIZ-IT">'+
-  '<div class="hero"><div class="kicker">BA&amp;IT EXPO 2027 · FUTURE PASSPORT</div><div class="wordmark">ลงทะเบียนเข้างาน</div><p>ลงทะเบียนครั้งเดียว รับ Passport ID แล้วสแกน QR ที่ฐานกิจกรรมเพื่อเก็บ Badge และรับวุฒิบัตร</p></div>'+
+  '<div class="hero"><div class="kicker">BA&amp;IT EXPO 2027 · FUTURE PASSPORT</div><div class="wordmark">ลงทะเบียนเข้างาน</div><p>ลงทะเบียนครั้งเดียว รับ Passport ID แล้วสแกน QR ที่ฐานกิจกรรมเพื่อเก็บ Badge และรับเกียรติบัตร</p></div>'+
   '<div class="card" style="margin-top:14px">'+
   '<label class="f">ประเภทผู้เข้าร่วม</label><div class="stype" id="rType" role="radiogroup">'+
     st.map(function(x){return '<button type="button" role="radio" aria-checked="'+(x[0]===pre)+'" data-st="'+x[0]+'"><i data-lucide="'+x[1]+'"></i><b>'+x[2]+'</b><span>'+x[3]+'</span></button>';}).join("")+'</div>'+
   '<div id="rCompBox" style="display:none"><label class="f" for="rComp">รายการที่เข้าแข่งขัน</label><select class="in" id="rComp"><option value="">เลือกรายการแข่งขัน</option>'+opts(COMPETITIONS)+'</select></div>'+
-  '<label class="f" for="rName">ชื่อ–นามสกุล (แสดงบน Passport ID และวุฒิบัตร)</label><input class="in" id="rName" autocomplete="name" maxlength="80" placeholder="เช่น นางสาวอนงค์ ใจดี">'+
+  '<label class="f" for="rName">ชื่อ–นามสกุล (แสดงบน Passport ID และเกียรติบัตร)</label><input class="in" id="rName" autocomplete="name" maxlength="80" placeholder="เช่น นางสาวอนงค์ ใจดี">'+
   '<label class="f">สถานะ</label><div class="stype three" id="rRole" role="radiogroup">'+ROLES.map(function(x){return '<button type="button" role="radio" aria-checked="false" data-role="'+x[0]+'"><i data-lucide="'+x[1]+'"></i><b>'+x[0]+'</b></button>';}).join("")+'</div>'+
   '<label class="f" for="rSchool" id="rSchoolLbl">ชื่อสถานศึกษา</label><input class="in" id="rSchool" maxlength="120" autocomplete="off" placeholder="เช่น โรงเรียนอยุธยานุสรณ์ / มทร.สุวรรณภูมิ">'+
   '<div class="schoolprev" id="rSchoolHint">ใช้ชื่อย่อได้ เช่น มทร.สุวรรณภูมิ · ชื่อนี้จะแสดงบน Passport ID</div>'+
@@ -907,7 +907,7 @@ VIEWS.register=function(){
   '<div id="rEduBox" style="display:none"><label class="f" for="rLevel">ระดับการศึกษา</label><select class="in" id="rLevel"><option value="">เลือกระดับการศึกษา</option>'+opts(LEVELS)+'</select>'+
   '<label class="f" for="rYear">ชั้นปี</label><select class="in" id="rYear"><option value="">เลือกชั้นปี</option>'+opts(YEARS)+'</select></div>'+
   '<label class="f">ความสนใจ (เลือกได้หลายข้อ)</label><div class="chips" id="rInt">'+INTERESTS.map(function(x){return '<button type="button" class="chip" aria-pressed="false">'+esc(x)+'</button>';}).join("")+'</div>'+
-  '<label class="check mconsent"><input type="checkbox" id="rNews"><span>ข้าพเจ้ายินยอมให้คณะบริหารธุรกิจและเทคโนโลยีสารสนเทศ มทร.สุวรรณภูมิ เก็บรวบรวมและใช้ข้อมูลส่วนบุคคลที่กรอกข้างต้น เพื่อการลงทะเบียน บันทึกการเข้าร่วมกิจกรรม และจัดทำวุฒิบัตร ตาม'+(ps?'<button type="button" class="linkbtn" id="rPriv2">ประกาศความเป็นส่วนตัว</button>':'ประกาศความเป็นส่วนตัว')+' <b>(บังคับ)</b></span></label>'+
+  '<label class="check mconsent"><input type="checkbox" id="rNews"><span>ข้าพเจ้ายินยอมให้คณะบริหารธุรกิจและเทคโนโลยีสารสนเทศ มทร.สุวรรณภูมิ เก็บรวบรวมและใช้ข้อมูลส่วนบุคคลที่กรอกข้างต้น เพื่อการลงทะเบียน บันทึกการเข้าร่วมกิจกรรม และจัดทำเกียรติบัตร ตาม'+(ps?'<button type="button" class="linkbtn" id="rPriv2">ประกาศความเป็นส่วนตัว</button>':'ประกาศความเป็นส่วนตัว')+' <b>(บังคับ)</b></span></label>'+
   '<div class="err" id="rErr" role="alert"></div>'+
   '<button class="btn" id="rGo" style="margin-top:6px">ลงทะเบียน</button>'+
   '<p class="note">การลงทะเบียนถือว่าคุณได้อ่าน'+(ps?'<button class="linkbtn" id="rPriv">ประกาศความเป็นส่วนตัว</button>':'ประกาศความเป็นส่วนตัว')+'ของงานแล้ว</p></div>',
@@ -972,13 +972,13 @@ VIEWS.home=function(p){
   var tiles=[["passport","t1","contact","MY PASSPORT","ID · ภารกิจ"],["schedule","t2","calendar-clock","SCHEDULE","ตารางการแข่งขัน"],["map","t3","map","EVENT MAP","ผังงาน Zone A–D"],["eval","t4","clipboard-check","EVALUATION","แบบประเมินงาน"],["journey","t5","route","JOURNEY MAP","Competition Journey"],["programs","t6","graduation-cap","PROGRAMS","ข้อมูลหลักสูตรและสมัครเรียน"]];
   return {title:"Future Passport",noBack:true,html:
   ((p&&p.fresh)?'<div class="welcome"><i data-lucide="party-popper"></i><div><b>ลงทะเบียนสำเร็จ!</b><br>นี่คือ Passport ID ของคุณ แตะบัตรเพื่อบันทึกเก็บไว้</div></div>':'')+
-  (missionReady()?'<div class="mbanner"><i data-lucide="flag"></i><div><b>ภารกิจสุดท้าย!</b><br>สแกนครบ '+certMin()+' ฐานแล้ว ตอบ Mission 6 ข้อ เพื่อรับวุฒิบัตร</div><button class="btn gold" id="hMission">เริ่ม Mission</button></div>':'')+
-  (S.mission?'<button class="btn alt" id="hMissionDone" style="margin-bottom:12px"><i data-lucide="'+(S.cert?'award':'key-round')+'"></i>'+(S.cert?'ดูวุฒิบัตรดิจิทัล':'รับเกียรติบัตรที่จุด Check Out')+'</button>':'')+
+  (missionReady()?'<div class="mbanner"><i data-lucide="flag"></i><div><b>ภารกิจสุดท้าย!</b><br>สแกนครบ '+certMin()+' ฐานแล้ว ตอบ Mission 6 ข้อ เพื่อรับเกียรติบัตร</div><button class="btn gold" id="hMission">เริ่ม Mission</button></div>':'')+
+  (S.mission?'<button class="btn alt" id="hMissionDone" style="margin-bottom:12px"><i data-lucide="'+(S.cert?'award':'key-round')+'"></i>'+(S.cert?'ดูเกียรติบัตรดิจิทัล':'รับเกียรติบัตรที่จุด Check Out')+'</button>':'')+
   '<div class="hud-k">PASSPORT ID</div>'+
   '<div class="idwrap" id="hId"><div class="idskel"><div class="spinner"></div><div>กำลังสร้าง Passport ID…</div></div></div>'+
   '<button class="btn scanbig" id="hScan"><i data-lucide="scan-line"></i>SCAN MISSION · สแกนฐาน</button>'+
   '<nav class="menu" aria-label="เมนู">'+tiles.map(function(t){return '<button class="tile '+t[1]+'" data-go="'+t[0]+'"><i data-lucide="'+t[2]+'"></i><span class="en">'+t[3]+'</span><span class="th">'+t[4]+'</span></button>';}).join("")+'</nav>'+
-  (S.cert?'<button class="btn gold" id="hCert" style="margin-top:14px"><i data-lucide="award"></i>ดูวุฒิบัตรของฉัน</button>':''),
+  (S.cert?'<button class="btn gold" id="hCert" style="margin-top:14px"><i data-lucide="award"></i>ดูเกียรติบัตรของฉัน</button>':''),
   after:function(){
     [].forEach.call(document.querySelectorAll("[data-go]"),function(b){b.onclick=function(){var g=b.getAttribute("data-go");if(g==="journey"&&S.settings.journeyUrl){openUrl(S.settings.journeyUrl);return;}go(g);};});
     if($("hCert")) $("hCert").onclick=function(){go("cert");};
@@ -1023,8 +1023,8 @@ VIEWS.result=function(r){
       '<div class="stack"><button class="btn" id="rScan"><i data-lucide="scan-line"></i>สแกนฐานถัดไป</button><button class="btn alt" id="rPass">ดู Passport ของฉัน</button></div></div>',after:wire};
   }
   var extra="";
-  if(missionReady()) extra+='<div class="unlock"><i data-lucide="party-popper"></i><div><b>ยินดีด้วย! สแกนครบ '+certMin()+' ฐานแล้ว</b><br>ภารกิจสุดท้ายก่อนรับวุฒิบัตร: ตอบ Mission 6 ข้อ ใช้เวลาไม่ถึง 5 นาที</div></div><button class="btn gold" id="rMission"><i data-lucide="flag"></i>เริ่ม Mission</button>';
-  if(r.newCert) extra+='<div class="unlock"><i data-lucide="award"></i><div><b>ปลดล็อกวุฒิบัตรแล้ว</b><br>ครบ '+certMin()+' ฐาน เลขที่ '+esc(S.cert.no)+'</div></div><button class="btn gold" id="rCert"><i data-lucide="award"></i>ดูวุฒิบัตรของฉัน</button>';
+  if(missionReady()) extra+='<div class="unlock"><i data-lucide="party-popper"></i><div><b>ยินดีด้วย! สแกนครบ '+certMin()+' ฐานแล้ว</b><br>ภารกิจสุดท้ายก่อนรับเกียรติบัตร: ตอบ Mission 6 ข้อ ใช้เวลาไม่ถึง 5 นาที</div></div><button class="btn gold" id="rMission"><i data-lucide="flag"></i>เริ่ม Mission</button>';
+  if(r.newCert) extra+='<div class="unlock"><i data-lucide="award"></i><div><b>ปลดล็อกเกียรติบัตรแล้ว</b><br>ครบ '+certMin()+' ฐาน เลขที่ '+esc(S.cert.no)+'</div></div><button class="btn gold" id="rCert"><i data-lucide="award"></i>ดูเกียรติบัตรของฉัน</button>';
   if(r.newSpecial) extra+='<div class="unlock"><i data-lucide="crown"></i><div><b>Special Badge: Future City Master</b><br>ทำครบทั้ง '+totalSt()+' Mission</div></div>';
   return {title:"Mission Completed",html:
   '<div class="result"><div class="burst pop">'+hex(m,140)+'</div><h2>Mission Clear!</h2><div class="clear-th">ภารกิจสำเร็จ</div><div class="sub" style="margin:2px 0 0">ฐาน '+m.id+' · '+esc(m.act)+'</div>'+
@@ -1037,10 +1037,10 @@ VIEWS.result=function(r){
 
 VIEWS.passport=function(p){
   var n=count(), tab=(p&&p.tab)||"missions", pp=S.settings.pointsPerStation;
-  var certCard=S.cert?'<button class="btn gold" id="pCert"><i data-lucide="award"></i>ดูวุฒิบัตร · '+esc(S.cert.no)+'</button>'
+  var certCard=S.cert?'<button class="btn gold" id="pCert"><i data-lucide="award"></i>ดูเกียรติบัตร · '+esc(S.cert.no)+'</button>'
     :certLocked()?'<button class="btn gold" id="pUnlock"><i data-lucide="key-round"></i>รับเกียรติบัตรที่จุด Check Out</button>'
-    :missionReady()?'<button class="btn gold" id="pMission"><i data-lucide="flag"></i>ทำ Mission 6 ข้อ เพื่อรับวุฒิบัตร</button>'
-    :'<div class="card" style="display:flex;gap:12px;align-items:center"><i data-lucide="lock"></i><div><b>วุฒิบัตรดิจิทัล</b><div class="sub" style="margin:0">สแกนอีก '+leftTotal()+' ฐาน ('+leftText()+') แล้วตอบ Mission 6 ข้อ เพื่อปลดล็อก</div></div></div>';
+    :missionReady()?'<button class="btn gold" id="pMission"><i data-lucide="flag"></i>ทำ Mission 6 ข้อ เพื่อรับเกียรติบัตร</button>'
+    :'<div class="card" style="display:flex;gap:12px;align-items:center"><i data-lucide="lock"></i><div><b>เกียรติบัตรดิจิทัล</b><div class="sub" style="margin:0">สแกนอีก '+leftTotal()+' ฐาน ('+leftText()+') แล้วตอบ Mission 6 ข้อ เพื่อปลดล็อก</div></div></div>';
   var list='<div class="card"><ul class="mlist">'+missions().map(function(m){var t=done(m.id);
     return '<li><div class="num" style="background:'+m.c+'">'+m.id+'</div><div><div class="mt">'+esc(m.act)+'</div><div class="md">Mission '+esc(m.type)+' · Badge '+esc(m.badge)+'</div><span class="reqtag'+(isReq(m.id)?'':' opt')+'">'+(isReq(m.id)?'ฐานบังคับ':'ฐานเลือก')+'</span></div>'+(t?'<span class="st ok">CLEARED '+fmtTime(t)+'</span>':'<span class="st wait">ยังไม่ได้ทำ</span>')+'</li>';}).join("")+'</ul></div>';
   var badges='<div class="card"><div class="badges">'+missions().map(function(m){var t=done(m.id);return '<div class="badge">'+hex(m,64,!t)+'<span class="bn">'+esc(m.badge)+'</span><span class="bt">'+(t?fmtTime(t):'ฐาน '+m.id)+'</span></div>';}).join("")+'</div>'+
@@ -1048,8 +1048,8 @@ VIEWS.passport=function(p){
   var profile='<div class="idwrap" id="idWrap"><div class="loading" style="min-height:160px"><div class="spinner"></div><div>กำลังสร้างบัตร ID…</div></div></div>'+
     '<div style="height:12px"></div>'+
     '<div class="card"><dl class="prof">'+idRows().map(function(r){return '<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>';}).join("")+
-    '<dt>วุฒิบัตร</dt><dd>'+(S.cert?esc(S.cert.no):'ยังไม่ปลดล็อก (เหลืออีก '+leftTotal()+' ฐาน)')+'</dd></dl>'+
-    '<p class="note" style="margin:10px 0 0">ชื่อหรือสถานศึกษาผิด แจ้งเจ้าหน้าที่ที่จุดลงทะเบียนเพื่อแก้ไขก่อนรับวุฒิบัตร</p></div>';
+    '<dt>เกียรติบัตร</dt><dd>'+(S.cert?esc(S.cert.no):'ยังไม่ปลดล็อก (เหลืออีก '+leftTotal()+' ฐาน)')+'</dd></dl>'+
+    '<p class="note" style="margin:10px 0 0">ชื่อหรือสถานศึกษาผิด แจ้งเจ้าหน้าที่ที่จุดลงทะเบียนเพื่อแก้ไขก่อนรับเกียรติบัตร</p></div>';
   var tabs=[["missions","ภารกิจ","list-checks"],["badges","Badge","hexagon"],["profile","บัตร ID","contact"]];
   return {title:"My Passport",html:
   '<div class="hero"><div class="hud-k">PLAYER CARD<span class="lv">LV '+n+'</span><button class="idbtn" id="pIdTop"><i data-lucide="contact"></i>บัตร ID</button></div><div class="pass"><div><div class="nm">'+esc(S.user.name)+'</div><div class="sc">'+esc(S.user.school)+(S.user.year?' · ปี '+esc(S.user.year):'')+'</div></div></div>'+
@@ -1072,7 +1072,7 @@ VIEWS.passport=function(p){
 };
 
 VIEWS.missions=function(){
-  return {title:"My Mission",html:'<h2 class="sec">ภารกิจของฉัน</h2><p class="sub">'+totalSt()+' ฐาน · '+(optList().length?'บังคับฐาน '+reqList().join(", ")+' + เลือกอีก '+optNeed()+' ฐานจากฐาน '+optList().join(", "):'สแกนครบทุกฐาน')+' + Mission 6 ข้อ รับวุฒิบัตร</p>'+
+  return {title:"My Mission",html:'<h2 class="sec">ภารกิจของฉัน</h2><p class="sub">'+totalSt()+' ฐาน · '+(optList().length?'บังคับฐาน '+reqList().join(", ")+' + เลือกอีก '+optNeed()+' ฐานจากฐาน '+optList().join(", "):'สแกนครบทุกฐาน')+' + Mission 6 ข้อ รับเกียรติบัตร</p>'+
   '<div class="card"><ul class="mlist">'+missions().map(function(m){var t=done(m.id);
     return '<li><div class="num" style="background:'+m.c+'">'+m.id+'</div><div><div class="mt">'+esc(m.act)+'</div><div class="md">Mission '+esc(m.type)+' · Badge '+esc(m.badge)+'</div><span class="reqtag'+(isReq(m.id)?'':' opt')+'">'+(isReq(m.id)?'ฐานบังคับ':'ฐานเลือก')+'</span></div>'+(t?'<span class="st ok">สำเร็จ '+fmtTime(t)+'</span>':'<span class="st wait">ยังไม่ได้ทำ</span>')+'</li>';}).join("")+'</ul></div>'+
   '<button class="btn" id="mScan" style="margin-top:14px"><i data-lucide="scan-line"></i>สแกน Mission</button>',
@@ -1130,18 +1130,18 @@ VIEWS.admission=function(){
 };
 
 function certHtml(){
-  return '<div class="certimg certskel" role="img" aria-label="กำลังสร้างวุฒิบัตร"><div class="loading" style="min-height:0;height:100%"><div class="spinner"></div><div>กำลังสร้างวุฒิบัตร…</div></div></div>';
+  return '<div class="certimg certskel" role="img" aria-label="กำลังสร้างเกียรติบัตร"><div class="loading" style="min-height:0;height:100%"><div class="spinner"></div><div>กำลังสร้างเกียรติบัตร…</div></div></div>';
 }
 VIEWS.cert=function(){
   if(!S.cert) return S.mission?VIEWS.missionDone():VIEWS.passport();
   return {title:"Digital Certificate",html:certHtml()+
-  '<p class="note" style="text-align:center">กด "ดูวุฒิบัตรขนาดเต็ม" แล้วกดบันทึกรูปเก็บไว้ในมือถือได้ · สแกน QR บนวุฒิบัตรเพื่อตรวจสอบว่าเป็นของจริง</p>'+
-  '<div class="stack"><button class="btn gold" id="cFull"><i data-lucide="maximize-2"></i>ดูวุฒิบัตรขนาดเต็ม</button><button class="btn alt" id="cVerify"><i data-lucide="shield-check"></i>เปิดหน้าตรวจสอบวุฒิบัตร</button></div>',
+  '<p class="note" style="text-align:center">กด "ดูเกียรติบัตรขนาดเต็ม" แล้วกดบันทึกรูปเก็บไว้ในมือถือได้ · สแกน QR บนเกียรติบัตรเพื่อตรวจสอบว่าเป็นของจริง</p>'+
+  '<div class="stack"><button class="btn gold" id="cFull"><i data-lucide="maximize-2"></i>ดูเกียรติบัตรขนาดเต็ม</button><button class="btn alt" id="cVerify"><i data-lucide="shield-check"></i>เปิดหน้าตรวจสอบเกียรติบัตร</button></div>',
   after:function(){
     $("cVerify").onclick=function(){openUrl(S.settings.verifyUrl+"?cert="+encodeURIComponent(S.cert.no));};
     $("cFull").onclick=openCertViewer;
     // แทนตัวอย่าง HTML ด้วยรูปที่สร้างจริง ให้เหมือนรูปที่บันทึกทุกจุด
-    renderCert().then(function(u){var box=$screen.querySelector(".certimg");if(!box)return;var im=new Image();im.src=u;im.className="cert-photo";im.alt="วุฒิบัตรเลขที่ "+S.cert.no;box.replaceWith(im);}).catch(function(){});
+    renderCert().then(function(u){var box=$screen.querySelector(".certimg");if(!box)return;var im=new Image();im.src=u;im.className="cert-photo";im.alt="เกียรติบัตรเลขที่ "+S.cert.no;box.replaceWith(im);}).catch(function(){});
   }};
 };
 
@@ -1180,7 +1180,7 @@ function renderCertRaw(){
     // วันที่ให้ไว้ (13 หรือ 14 ตามวันที่เข้าร่วม)
     var d14=(S.cert.day||dayNo())===2, dt="ให้ไว้ ณ วันที่ "+(d14?"14":"13")+" มกราคม พุทธศักราช 2570";
     drawTxt(x,dt,W/2,947,"300 35.6px "+F,"center");
-    // QR ตรวจสอบ + เลขที่วุฒิบัตร (มุมขวาล่าง)
+    // QR ตรวจสอบ + เลขที่เกียรติบัตร (มุมขวาล่าง)
     var qs=150,qx=1712,qy=1112,pad=12;
     x.fillStyle="rgba(255,255,255,.96)";x.beginPath();if(x.roundRect)x.roundRect(qx-pad,qy-pad,qs+pad*2,qs+pad*2+58,14);else x.rect(qx-pad,qy-pad,qs+pad*2,qs+pad*2+58);x.fill();
     x.strokeStyle="rgba(19,33,106,.15)";x.lineWidth=2;x.stroke();
@@ -1257,7 +1257,7 @@ function renderIdCard(withLogo){
     t("FUTURE PASSPORT ID",W/2,lh+6,{size:58,head:1,w:800,color:"#0E2A5C",ls:3});
     // mission badge (ไม่มีรูปโปรไฟล์)
     var cx=W/2,cy=lh+110;
-    var msg=S.cert?"พิชิตภารกิจสำเร็จ · รับวุฒิบัตรดิจิทัลแล้ว":certLocked()?"ส่ง Mission แล้ว · รับเกียรติบัตรที่จุด Check Out":(reqComplete()&&!S.mission)?"ภารกิจสุดท้าย: ตอบ Mission 6 ข้อ เพื่อรับวุฒิบัตร":"พิชิตภารกิจ "+certMin()+" ฐาน เพื่อรับวุฒิบัตรดิจิทัล";
+    var msg=S.cert?"พิชิตภารกิจสำเร็จ · รับเกียรติบัตรดิจิทัลแล้ว":certLocked()?"ส่ง Mission แล้ว · รับเกียรติบัตรที่จุด Check Out":(reqComplete()&&!S.mission)?"ภารกิจสุดท้าย: ตอบ Mission 6 ข้อ เพื่อรับเกียรติบัตร":"พิชิตภารกิจ "+certMin()+" ฐาน เพื่อรับเกียรติบัตรดิจิทัล";
     cut(cx-420,cy,840,76,18);x.fillStyle="#FFC531";x.shadowColor="rgba(245,177,0,.35)";x.shadowBlur=18;x.fill();x.shadowBlur=0;
     t(msg,cx,cy+13,{size:38,head:1,w:700,color:"#3A2600",maxW:800});
     // info panel (labelled rows)
@@ -1424,7 +1424,7 @@ VIEWS.programs=function(p){
 VIEWS.admission=VIEWS.programs;
 VIEWS.idcard=function(){return VIEWS.passport({tab:"profile"});};
 
-/* ===== Mission 6 ข้อ (ก่อนรับวุฒิบัตร) ===== */
+/* ===== Mission 6 ข้อ (ก่อนรับเกียรติบัตร) ===== */
 var M_GRADES=["ม.4","ม.5","ม.6","ปวช.1","ปวช.2","ปวช.3","อื่น ๆ"];
 var M1_OPTS=["ฐาน 1 NextGen CEO Hub","ฐาน 2 Smart Supply Chain Terminal","ฐาน 3 WealthTech & Future Investor Club","ฐาน 4 Smart Accounting Lab","ฐาน 5 Digital Creator & MarTech Arena","ฐาน 6 Tech Innovator Core","ฐาน 7 CAREER & BUSINESS GATEWAY","ฐาน 8 ONE SCHOOL ONE BUSINESS INNOVATION"];
 var M3_OPTS=["การสื่อสารและการนำเสนอ","ทักษะดิจิทัลและเทคโนโลยี","ตัวเลข การเงิน และการวิเคราะห์ข้อมูล","ความคิดสร้างสรรค์และการคิดไอเดียธุรกิจ","ภาษาอังกฤษ","การทำงานเป็นทีมและภาวะผู้นำ","อื่น ๆ (ระบุ)"];
@@ -1529,28 +1529,28 @@ VIEWS.missionDone=function(){
   if(!S.mission) return VIEWS.mission({});
   var when=new Date(S.mission.at).toLocaleDateString("th-TH",{day:"numeric",month:"short",year:"numeric"})+" "+fmtTime(S.mission.at);
   var info='<dl class="prof mdl">'+(dayNo()===2?'<dt>รหัสนักศึกษา</dt><dd>'+esc(S.user.studentId||"-")+'</dd>':'')+'<dt>ชื่อ</dt><dd>'+esc(S.user.name)+'</dd><dt>'+(dayNo()===2?'ศูนย์พื้นที่':'สถานศึกษา')+'</dt><dd>'+esc(dayNo()===2?(S.user.campus||""):S.user.school)+'</dd><dt>ส่ง Mission เมื่อ</dt><dd>'+esc(when)+'</dd>'+
-    (S.cert?'<dt>เลขที่วุฒิบัตร</dt><dd>'+esc(S.cert.no)+'</dd>':'')+'</dl>';
+    (S.cert?'<dt>เลขที่เกียรติบัตร</dt><dd>'+esc(S.cert.no)+'</dd>':'')+'</dl>';
   if(S.cert) return {title:"Mission สำเร็จ",html:'<div class="mdone"><div class="mdone-in">'+
-    '<div class="mcheck"><i data-lucide="badge-check"></i></div><h2>รับวุฒิบัตรแล้ว!</h2>'+
-    '<p class="mdone-msg">ได้รับ<b>วุฒิบัตรดิจิทัล</b>แล้ว ดูและบันทึกเก็บไว้ได้เลย</p>'+info+'</div></div>'+
-    '<button class="btn gold" id="mdCert" style="margin-top:16px"><i data-lucide="award"></i>ดูวุฒิบัตรดิจิทัล</button>',
+    '<div class="mcheck"><i data-lucide="badge-check"></i></div><h2>รับเกียรติบัตรแล้ว!</h2>'+
+    '<p class="mdone-msg">ได้รับ<b>เกียรติบัตรดิจิทัล</b>แล้ว ดูและบันทึกเก็บไว้ได้เลย</p>'+info+'</div></div>'+
+    '<button class="btn gold" id="mdCert" style="margin-top:16px"><i data-lucide="award"></i>ดูเกียรติบัตรดิจิทัล</button>',
     after:function(){$("mdCert").onclick=function(){go("cert");};}};
-  return {title:"รับวุฒิบัตร",html:'<div class="mdone"><div class="mdone-in">'+
+  return {title:"รับเกียรติบัตร",html:'<div class="mdone"><div class="mdone-in">'+
     '<div class="mcheck"><i data-lucide="badge-check"></i></div><h2>Mission สำเร็จ!</h2>'+
     '<p class="mdone-msg">ส่งคำตอบเรียบร้อย <b>แสดงหน้าจอนี้กับ Admin จุด Check Out</b> เพื่อใส่รหัสปลดล็อก แล้วเกียรติบัตรดิจิทัลจะแสดงทันที</p>'+info+
     '<div class="unlockbox"><label class="f" for="cPin"><i data-lucide="key-round"></i>รหัสปลดล็อกเกียรติบัตร (สำหรับ Admin เท่านั้น)</label>'+
     '<input class="in pinin" id="cPin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="••••••" aria-label="รหัสปลดล็อกเกียรติบัตร">'+
     '<div class="err" id="cErr" role="alert"></div>'+
-    '<button class="btn gold" id="cGo"><i data-lucide="lock-open"></i>ยืนยันและแสดงวุฒิบัตร</button></div></div></div>'+
+    '<button class="btn gold" id="cGo"><i data-lucide="lock-open"></i>ยืนยันและแสดงเกียรติบัตร</button></div></div></div>'+
     '<p class="note" style="text-align:center">เกียรติบัตรออกให้เฉพาะผู้ที่มาร่วมกิจกรรมในงานจริง และยืนยันโดย Admin จุด Check Out</p>',
   after:function(){
     var go2=function(){
       var pin=$("cPin").value.trim(),btn=$("cGo"),err=$("cErr");
       if(!pin){err.textContent="ให้ Admin จุด Check Out ใส่รหัสปลดล็อก";return;}
       btn.disabled=true;btn.textContent="กำลังตรวจสอบ…";err.textContent="";
-      api("unlockCert",{pin:pin}).then(function(d){S=d;stack=[{name:"home",params:{}}];toast("ปลดล็อกวุฒิบัตรแล้ว","award");go("cert");})
+      api("unlockCert",{pin:pin}).then(function(d){S=d;stack=[{name:"home",params:{}}];toast("ปลดล็อกเกียรติบัตรแล้ว","award");go("cert");})
       .catch(function(e){if(e.code!=="BAD_RESPONSE")throw e;return api("me").then(function(d){if(!d.cert)throw e;S=d;stack=[{name:"home",params:{}}];go("cert");});})
-      .catch(function(e){err.textContent=e.message;$("cPin").value="";btn.disabled=false;btn.innerHTML='<i data-lucide="lock-open"></i>ยืนยันและแสดงวุฒิบัตร';if(window.lucide)lucide.createIcons();});
+      .catch(function(e){err.textContent=e.message;$("cPin").value="";btn.disabled=false;btn.innerHTML='<i data-lucide="lock-open"></i>ยืนยันและแสดงเกียรติบัตร';if(window.lucide)lucide.createIcons();});
     };
     $("cGo").onclick=go2;
     $("cPin").addEventListener("keydown",function(e){if(e.key==="Enter")go2();});
@@ -1573,7 +1573,7 @@ VIEWS.register2=function(){
   '<label class="f">ประเภทผู้เข้าร่วม</label><div class="stype two" id="rType" role="radiogroup">'+st.map(function(x){return '<button type="button" role="radio" aria-checked="false" data-st="'+x[0]+'"><i data-lucide="'+x[1]+'"></i><b>'+x[2]+'</b><span>'+x[3]+'</span></button>';}).join("")+'</div>'+
   '<div id="rCompBox" style="display:none"><label class="f" for="rComp">รายการที่เข้าแข่งขัน</label><select class="in" id="rComp"><option value="">เลือกรายการแข่งขัน</option>'+opts(D2_COMP)+'</select></div>'+
   '<label class="f" for="rSid">รหัสนักศึกษา</label><input class="in" id="rSid" maxlength="20" inputmode="numeric" autocomplete="off" placeholder="เช่น 6612345678">'+
-  '<label class="f" for="rName">ชื่อ–นามสกุล (แสดงบน Passport ID และวุฒิบัตร)</label><input class="in" id="rName" maxlength="80" autocomplete="name" placeholder="เช่น นางสาวอนงค์ ใจดี">'+
+  '<label class="f" for="rName">ชื่อ–นามสกุล (แสดงบน Passport ID และเกียรติบัตร)</label><input class="in" id="rName" maxlength="80" autocomplete="name" placeholder="เช่น นางสาวอนงค์ ใจดี">'+
   '<label class="f" for="rCampus">ศูนย์พื้นที่</label><select class="in" id="rCampus"><option value="">เลือกศูนย์พื้นที่</option>'+opts(D2_CAMPUS)+'</select>'+
   '<label class="f" for="rMajor">สาขาที่ศึกษา</label><select class="in" id="rMajor"><option value="">เลือกสาขา</option>'+opts(D2_MAJOR)+'</select>'+
   '<div class="row"><div><label class="f" for="rLevel">ระดับการศึกษา</label><select class="in" id="rLevel"><option value="">เลือกระดับ</option>'+opts(Object.keys(D2_LEVEL))+'</select></div>'+
@@ -1726,12 +1726,12 @@ function saveImage(src,fileName,ext,hint,btn){
 
 /* ===== card page (เปิดในเบราว์เซอร์ภายนอกเพื่อบันทึกรูป) ===== */
 function cardMode(token,kind){
-  $title.textContent=kind==="cert"?"วุฒิบัตร":"Passport ID"; $back.hidden=true; $home.hidden=true;
+  $title.textContent=kind==="cert"?"เกียรติบัตร":"Passport ID"; $back.hidden=true; $home.hidden=true;
   busy("กำลังเตรียมรูป…");
   fetch(CONFIG.API_URL,{method:"POST",body:JSON.stringify({action:"cardByToken",token:token})}).then(function(r){return r.json();}).then(function(j){
     if(!j.ok) throw new Error(j.message||"เปิดไม่สำเร็จ");
     S=j.data; SUB=S.sub||"";
-    if(kind==="cert"&&!S.cert) throw new Error("ยังไม่มีวุฒิบัตร");
+    if(kind==="cert"&&!S.cert) throw new Error("ยังไม่มีเกียรติบัตร");
     return (kind==="cert"?renderCert():renderIdCard(true)).then(function(u){
       var name=kind==="cert"?"Certificate-"+S.cert.no+".jpg":"PassportID-"+memberId()+".jpg";
       $screen.innerHTML='<div class="cardpage"><img class="cardimg" src="'+u+'" alt="'+esc(name)+'">'+
