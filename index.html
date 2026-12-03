@@ -753,7 +753,7 @@ function fmtTime(iso){if(!iso)return "";var d=new Date(iso);return d.toLocaleTim
 function missions(){return (S&&S.missions||[]).filter(function(m){return activeIds().indexOf(Number(m.id))>=0;}).map(function(m){var st=STYLE[m.id]||["star","#5B2EE6"];return Object.assign({},m,{icon:st[0],c:st[1]});});}
 function mission(id){return missions().filter(function(m){return m.id===Number(id);})[0];}
 function done(id){return S&&S.scans&&S.scans[String(id)];}
-function count(){return S?S.count:0;}
+function count(){return S?activeIds().filter(function(i){return done(i);}).length:0;} // นับเฉพาะฐานที่เปิดอยู่ (ฐานที่ปิดแล้วไม่นับ)
 function certMin(){return Math.min(Math.max((S&&S.settings&&S.settings.certMin)||0,reqList().length),totalSt());}
 function reqList(){return (S&&S.settings&&S.settings.requiredStations)||[1,2,3,4,5,6,7,8];}
 function dayNo(){return (S&&S.settings&&S.settings.day)||1;}
