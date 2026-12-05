@@ -801,6 +801,8 @@ function relogin(){
 
 /* ===== router ===== */
 var stack=[], $screen, $title, $back, $home, $phone;
+/* หน้าที่เปิดจากริชเมนูได้แม้ยังไม่ลงทะเบียน (กดย้อนกลับจะไปหน้าลงทะเบียน) */
+var PUBLIC_VIEWS={schedule:1,map:1};
 function go(name,params,replace){ if(replace) stack.pop(); stack.push({name:name,params:params||{}}); draw(); }
 function back(){ if(stack.length>1){stack.pop();draw();} }
 function draw(){
@@ -1768,7 +1770,7 @@ function boot(){
       lastFetch=Date.now();
       api("me").then(function(d){
         S=d; try{sessionStorage.removeItem("fp-relogin");}catch(e){}
-        if(!S.registered){stack=[];go("register");return;}
+        if(!S.registered){var c0=stack[stack.length-1];if(c0&&PUBLIC_VIEWS[c0.name])return;stack=[];go("register");return;}
         var c=stack[stack.length-1];
         if(c&&{home:1,passport:1,missions:1,city:1}[c.name]&&!$phone.querySelector(".scrim")) draw();
       }).catch(function(){});
@@ -1778,7 +1780,7 @@ function boot(){
     return api("me").then(function(d){
       S=d; try{sessionStorage.removeItem("fp-relogin");}catch(e){}
       try{history.replaceState(null,"",location.pathname);}catch(e){}
-      if(!S.registered){stack=[];go("register");return;}
+      if(!S.registered){stack=[];if(start&&PUBLIC_VIEWS[start]){stack.push({name:"register",params:{}});go(start);}else go("register");return;}
       if(pending){var p=pending;pending=null;stack=[{name:"home",params:{}}];doScan(p);return;}
       stack=[];
       if(start&&ok[start]){stack.push({name:"home",params:{}});go(start);}else go("home");
